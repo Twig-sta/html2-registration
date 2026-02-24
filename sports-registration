@@ -1,1 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sports Event Registration</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color:darkslateblue;
+}
+
+.container {
+    max-width: 900px;
+    margin: 30px auto;
+    background-color: dark slateblue;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(44, 44, 44, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: dark slateblue;
+}
+
+h2 {
+    margin-top: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #efa;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #702d2d;
+}
+
+.group {
+    margin-top: 15px;
+}
+
+.inline {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.inline label {
+    font-weight: normal;
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+button {
+    padding: 10px 15px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button[type="submit"] {
+    background-color: #0b6aa2;
+    color: white;
+}
+
+button[type="reset"] {
+    background-color: #777;
+    color: white;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.message {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    display: none;
+}
+
+.error {
+    background-color: #ffe5e5;
+    border: 1px solid #ff4d4d;
+    color: #990000;
+}
+
+.success {
+    background-color: #e6ffed;
+    border: 1px solid #33cc66;
+    color: #006622;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Sports Registration</h1>
+
+<h2>Available Events</h2>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Date</th>
+<th>Time</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Football Championship</td>
+<td>2024-03-15</td>
+<td>14:00</td>
+<td>Stadium A</td>
+</tr>
+<tr>
+<td>Basketball Tournament</td>
+<td>2024-03-16</td>
+<td>16:00</td>
+<td>Arena B</td>
+</tr>
+<tr>
+<td>Tennis Open</td>
+<td>2024-03-17</td>
+<td>10:00</td>
+<td>Court C</td>
+</tr>
+<tr>
+<td>Swimming Meet</td>
+<td>2024-03-18</td>
+<td>09:00</td>
+<td>Pool D</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Registration Form</h2>
+
+<form id="regForm" method="post">
+
+<label>Full Name (required)</label>
+<input type="text" id="fullName" required>
+
+<label>Email (required)</label>
+<input type="email" id="email" required>
+
+<label>Password</label>
+<input type="password" id="password">
+
+<label>Confirm Password</label>
+<input type="password" id="confirmPassword">
+
+<label>Age (16–80)</label>
+<input type="number" id="age" min="16" max="80">
+
+<div class="group">
+<label>Ticket Type</label>
+<div class="inline">
+<label><input type="radio" name="ticket" checked> Standard</label>
+<label><input type="radio" name="ticket"> VIP</label>
+<label><input type="radio" name="ticket"> Student</label>
+</div>
+</div>
+
+<div class="group">
+<label>Extra Options</label>
+<div class="inline">
+<label><input type="checkbox"> Parking</label>
+<label><input type="checkbox"> Meal</label>
+<label><input type="checkbox"> Merchandise</label>
+</div>
+</div>
+
+<label>Country</label>
+<select>
+<option value="">Select Country</option>
+<option>United States</option>
+<option>Canada</option>
+<option>United Kingdom</option>
+<option>Australia</option>
+<option>Germany</option>
+</select>
+
+<label>Event Date</label>
+<input type="date">
+
+<label>Arrival Time</label>
+<input type="time">
+
+<div class="buttons">
+<button type="submit">Submit</button>
+<button type="reset">Reset</button>
+</div>
+
+<div id="errorMsg" class="message error"></div>
+<div id="successMsg" class="message success"></div>
+
+</form>
+</div>
+
+<script>
+document.getElementById("regForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+    let age = document.getElementById("age").value;
+
+    let errorMsg = document.getElementById("errorMsg");
+    let successMsg = document.getElementById("successMsg");
+
+    errorMsg.style.display = "none";
+    successMsg.style.display = "none";
+
+    if (password !== confirmPassword) {
+        errorMsg.innerHTML = "Passwords do not match.";
+        errorMsg.style.display = "block";
+        return;
+    }
+
+    if (age < 16 || age > 80) {
+        errorMsg.innerHTML = "Age must be between 16 and 80.";
+        errorMsg.style.display = "block";
+        return;
+    }
+
+    successMsg.innerHTML = "Registration successful!";
+    successMsg.style.display = "block";
+
+});
+</script>
+
+</body>
+</html>
